@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smile Miles Dental Clinic | Ahmedabad</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0b2545;
+      --blue:      #1565c0;
+      --blue-mid:  #1976d2;
+      --blue-light:#e3f2fd;
+      --sky:       #42a5f5;
+      --mint:      #e0f7f4;
+      --accent:    #00acc1;
+      --white:     #ffffff;
+      --off-white: #f7fbff;
+      --grey:      #607d8b;
+      --light-grey:#eceff1;
+      --text:      #1a2e44;
+      --gold:      #ffb300;
+      --shadow-sm: 0 2px 12px rgba(11,37,69,.08);
+      --shadow-md: 0 6px 32px rgba(11,37,69,.12);
+      --shadow-lg: 0 16px 56px rgba(11,37,69,.16);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --trans:     .35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+    ul  { list-style: none; }
+
+    /* ============================================================
+       UTILITIES
+    ============================================================ */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent);
+      background: var(--mint);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--navy);
+      line-height: 1.22;
+      margin-bottom: 18px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--grey);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--trans);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(21,101,192,.35);
+    }
+    .btn-primary:hover {
+      background: var(--navy);
+      box-shadow: 0 6px 28px rgba(11,37,69,.35);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,.65);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Fade-in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 1; } /* visible by default */
+    .fade-up.animate {
+      animation: fadeUp .65s ease both;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: background var(--trans), box-shadow var(--trans), padding var(--trans);
+    }
+
+    #navbar.scrolled {
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .nav-logo .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-logo .logo-icon svg { width: 24px; height: 24px; fill: #fff; }
+
+    .logo-text-block .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .logo-text-block .logo-sub {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    #navbar:not(.scrolled) .logo-text-block .logo-name,
+    #navbar:not(.scrolled) .logo-text-block .logo-sub { color: #fff; }
+
+    #navbar:not(.scrolled) .logo-icon { background: rgba(255,255,255,.18); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.9);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: var(--trans);
+    }
+
+    .nav-links a:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+    #navbar.scrolled .nav-links a { color: var(--navy); }
+    #navbar.scrolled .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+
+    .nav-cta {
+      background: var(--white) !important;
+      color: var(--blue) !important;
+      font-weight: 700 !important;
+      padding: 9px 22px !important;
+      border-radius: 50px !important;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #navbar.scrolled .nav-cta {
+      background: var(--blue) !important;
+      color: #fff !important;
+    }
+
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-md) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2.5px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--trans);
+    }
+
+    #navbar.scrolled .hamburger span { background: var(--navy); }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      padding: 16px 24px 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 4px;
+      animation: slideDown .25s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy);
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: var(--trans);
+    }
+
+    .mobile-menu a:hover { background: var(--blue-light); color: var(--blue); }
+
+    .mobile-menu .m-cta {
+      background: var(--blue);
+      color: #fff !important;
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 700 !important;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #home {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b2545 0%, #1565c0 55%, #00acc1 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Decorative blobs */
+    #home::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(66,165,245,.18) 0%, transparent 70%);
+      top: -180px; right: -200px;
+      border-radius: 50%;
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    #home::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,172,193,.15) 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+      border-radius: 50%;
+      animation: pulse 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content { color: #fff; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px;
+      padding: 7px 18px;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 7px; height: 7px;
+      background: #69f0ae;
+      border-radius: 50%;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 22px;
+      color: #fff;
+    }
+
+    .hero-title span { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Stats strip */
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+    }
+    .stat-label { font-size: .78rem; color: rgba(255,255,255,.65); margin-top: 4px; letter-spacing: .04em; }
+
+    /* Hero visual card */
+    .hero-visual { position: relative; }
+
+    .hero-card {
+      background: rgba(255,255,255,.1);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), transparent);
+      pointer-events: none;
+    }
+
+    .hero-icon-wrap {
+      width: 96px; height: 96px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .hero-icon-wrap svg { width: 52px; height: 52px; fill: #fff; }
+
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p { font-size: .92rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+
+    /* Floating badges on hero card */
+    .float-badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .float-badge .icon { font-size: 1.1rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    .badge-top {
+      top: -18px; right: 20px;
+      animation-delay: 0s;
+    }
+
+    .badge-bottom {
+      bottom: -18px; left: 20px;
+      animation-delay: 1.5s;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    /* Visual side */
+    .about-visual { position: relative; }
+
+    .about-img-wrap {
+      background: linear-gradient(135deg, var(--blue-light), var(--mint));
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(21,101,192,.08), transparent 70%);
+      top: -60px; right: -60px;
+      border-radius: 50%;
+    }
+
+    .doctor-avatar {
+      width: 200px; height: 200px;
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 12px 40px rgba(21,101,192,.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .doctor-avatar svg { width: 100px; height: 100px; fill: #fff; }
+
+    .doc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .doc-title {
+      font-size: .88rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* Experience pill */
+    .exp-badge {
+      position: absolute;
+      bottom: 24px; right: -20px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exp-badge .exp-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .exp-badge .exp-label { font-size: .72rem; opacity: .85; margin-top: 2px; }
+
+    /* Content side */
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: var(--radius-sm);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--light-grey);
+      transition: var(--trans);
+    }
+
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .feature-icon svg { width: 22px; height: 22px; fill: var(--blue); }
+
+    .feature-card h4 { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .feature-card p  { font-size: .82rem; color: var(--grey); line-height: 1.5; }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .services-header { text-align: center; margin-bottom: 60px; }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      border: 1px solid var(--light-grey);
+      box-shadow: var(--shadow-sm);
+      transition: var(--trans);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--trans);
+    }
+
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 60px; height: 60px;
+      background: var(--blue-light);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      transition: var(--trans);
+    }
+
+    .service-card:hover .service-icon { background: var(--blue); }
+    .service-icon svg { width: 30px; height: 30px; fill: var(--blue); transition: var(--trans); }
+    .service-card:hover .service-icon svg { fill: #fff; }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .service-card p { font-size: .88rem; color: var(--grey); line-height: 1.65; }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 18px;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--blue);
+      transition: var(--trans);
+    }
+
+    .service-link:hover { gap: 10px; }
+
+    .service-link svg { width: 16px; height: 16px; fill: var(--blue); }
+
+    /* ============================================================
+       WHY CHOOSE US (Banner strip)
+    ============================================================ */
+    #why {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #why::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,.04), transparent 70%);
+      top: -150px; right: -100px;
+      border-radius: 50%;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .why-item {
+      text-align: center;
+      color: #fff;
+    }
+
+    .why-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .why-item h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .why-item p  { font-size: .85rem; color: rgba(255,255,255,.7); line-height: 1.6; }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testi-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--light-grey);
+      transition: var(--trans);
+      position: relative;
+    }
+
+    .testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+    .testi-quote {
+      font-size: 3.5rem;
+      line-height: .6;
+      color: var(--blue-light);
+      font-family: Georgia, serif;
+      margin-bottom: 16px;
+    }
+
+    .stars { display: flex; gap: 3px; margin-bottom: 16px; }
+    .stars svg { width: 17px; height: 17px; fill: var(--gold); }
+
+    .testi-text { font-size: .92rem; color: var(--grey); line-height: 1.7; margin-bottom: 22px; font-style: italic; }
+
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .testi-name { font-weight: 700; font-size: .9rem; color: var(--navy); }
+    .testi-role { font-size: .78rem; color: var(--grey); }
+
+    /* ============================================================
+       APPOINTMENT BOOKING
+    ============================================================ */
+    #appointment {
+      padding: 100px 0;
+      background: linear-gradient(135deg, #0b2545, #1565c0);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #appointment::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+
+    .appt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .appt-info { color: #fff; }
+
+    .appt-info .section-tag { background: rgba(255,255,255,.15); color: #fff; }
+
+    .appt-info .section-title { color: #fff; }
+
+    .appt-info .section-sub { color: rgba(255,255,255,.72); max-width: 420px; }
+
+    .appt-features { margin-top: 36px; display: flex; flex-direction: column; gap: 16px; }
+
+    .appt-feat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.85);
+    }
+
+    .appt-feat .check {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .appt-feat .check svg { width: 14px; height: 14px; fill: #69f0ae; }
+
+    /* Form */
+    .appt-form-wrap {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-sub { font-size: .88rem; color: var(--grey); margin-bottom: 28px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: .02em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--light-grey);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--off-white);
+      transition: var(--trans);
+      outline: none;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(21,101,192,.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #b0bec5; }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--trans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .form-submit:hover { background: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11,37,69,.25); }
+
+    .form-submit svg { width: 18px; height: 18px; fill: #fff; }
+
+    /* Success toast */
+    #toast {
+      display: none;
+      position: fixed;
+      bottom: 32px; right: 32px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 24px;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid #43a047;
+      z-index: 9999;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--navy);
+      animation: slideIn .4s ease;
+      min-width: 260px;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(80px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .contact-header { text-align: center; margin-bottom: 60px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 48px;
+    }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 20px; }
+
+    .contact-card {
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      border: 1px solid var(--light-grey);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: var(--trans);
+    }
+
+    .contact-card:hover { transform: translateX(5px); box-shadow: var(--shadow-sm); }
+
+    .contact-card-icon {
+      width: 50px; height: 50px;
+      background: var(--blue);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-card-icon svg { width: 24px; height: 24px; fill: #fff; }
+
+    .contact-card-body h4 { font-size: .98rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .contact-card-body p  { font-size: .88rem; color: var(--grey); line-height: 1.6; }
+    .contact-card-body a  { color: var(--blue); font-weight: 600; }
+
+    /* Map */
+    .map-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      height: 100%;
+      min-height: 420px;
+    }
+
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.75);
+      padding: 60px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+
+    .social-btn {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--trans);
+      cursor: pointer;
+    }
+
+    .social-btn:hover { background: var(--blue); }
+    .social-btn svg { width: 18px; height: 18px; fill: rgba(255,255,255,.8); }
+
+    .footer-col h5 {
+      font-size: .9rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      font-size: .88rem;
+      color: rgba(255,255,255,.65);
+      transition: var(--trans);
+    }
+
+    .footer-col ul li a:hover { color: #fff; padding-left: 4px; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p { font-size: .82rem; }
+
+    .footer-bottom span { color: #ef9a9a; }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #back-top {
+      position: fixed;
+      bottom: 32px; left: 32px;
+      width: 46px; height: 46px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--trans);
+      z-index: 900;
+    }
+
+    #back-top.show { opacity: 1; pointer-events: all; }
+    #back-top:hover { background: var(--navy); transform: translateY(-3px); }
+    #back-top svg { width: 20px; height: 20px; fill: #fff; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none !important; }
+      .hamburger { display: flex; }
+
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+      .hero-desc  { margin: 0 auto 32px; }
+      .hero-btns  { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+
+      .about-grid    { grid-template-columns: 1fr; gap: 40px; }
+      .exp-badge     { right: 10px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      .why-grid { grid-template-columns: 1fr 1fr; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .appt-grid { grid-template-columns: 1fr; gap: 40px; }
+      .appt-form-wrap { padding: 32px 24px; }
+      .form-row  { grid-template-columns: 1fr; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .map-wrap { min-height: 300px; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { justify-content: center; text-align: center; }
+
+      #back-top { bottom: 20px; left: 20px; }
+      #toast     { right: 16px; left: 16px; min-width: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .about-features { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+
+      <!-- Logo -->
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">
+          <!-- Tooth SVG -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C9.24 2 7 4.24 7 7c0 1.31.51 2.5 1.34 3.39C7.5 12.14 7 14.02 7 16c0 2.76 1.12 4 2 4h.5c.28 0 .5-.22.5-.5V17a2 2 0 014 0v2.5c0 .28.22.5.5.5H15c.88 0 2-1.24 2-4 0-1.98-.5-3.86-1.34-5.61C16.49 9.5 17 8.31 17 7c0-2.76-2.24-5-5-5z"/>
+          </svg>
+        </div>
+        <div class="logo-text-block">
+          <div class="logo-name">Smile Miles</div>
+          <div class="logo-sub">Dental Clinic</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#appointment" class="nav-cta">Book Now</a></li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home"         onclick="closeMenu()">Home</a>
+      <a href="#services"     onclick="closeMenu()">Services</a>
+      <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+      <a href="#contact"      onclick="closeMenu()">Contact</a>
+      <a href="#appointment"  onclick="closeMenu()" class="m-cta">Book Appointment</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left Content -->
+        <div class="hero-content fade-up">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Trusted by 5000+ Patients in Ahmedabad
+          </div>
+          <h1 class="hero-title">
+            Your Perfect<br/>
+            <span>Smile</span> Starts<br/>
+            Right Here
+          </h1>
+          <p class="hero-desc">
+            Expert dental care with the latest technology, delivered with compassion.
+            From routine check-ups to advanced cosmetic treatments — we've got your smile covered.
+          </p>
+          <div class="hero-btns">
+            <a href="#appointment" class="btn btn-primary">
+              <!-- Calendar icon -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+              Book Appointment
+            </a>
+            <a href="#services" class="btn btn-outline">Our Services</a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5K+</div>
+              <div class="stat-label">Happy Patients</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">20+</div>
+              <div class="stat-label">Treatments</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9★</div>
+              <div class="stat-label">Google Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card -->
+        <div class="hero-visual fade-up" style="transition-delay:.2s">
+          <div class="hero-card">
+            <div class="hero-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 4.24 7 7c0 1.31.51 2.5 1.34 3.39C7.5 12.14 7 14.02 7 16c0 2.76 1.12 4 2 4h.5c.28 0 .5-.22.5-.5V17a2 2 0 014 0v2.5c0 .28.22.5.5.5H15c.88 0 2-1.24 2-4 0-1.98-.5-3.86-1.34-5.61C16.49 9.5 17 8.31 17 7c0-2.76-2.24-5-5-5z"/></svg>
+            </div>
+            <h3>World-Class Dental Care</h3>
+            <p>State-of-the-art equipment, sterilised environment, and a team of qualified dental specialists committed to your oral health.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header fade-up">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Comprehensive Dental Services</h2>
+        <p class="section-sub">From preventive care to cosmetic transformations — we provide a full spectrum of dental treatments under one roof.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1 -->
+        <div class="service-card fade-up">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C9.24 2 7 4.24 7 7c0 1.31.51 2.5 1.34 3.39C7.5 12.14 7 14.02 7 16c0 2.76 1.12 4 2 4h.5c.28 0 .5-.22.5-.5V17a2 2 0 014 0v2.5c0 .28.22.5.5.5H15c.88 0 2-1.24 2-4 0-1.98-.5-3.86-1.34-5.61C16.49 9.5 17 8.31 17 7c0-2.76-2.24-5-5-5z"/></svg>
+          </div>
+          <h3>General Dentistry</h3>
+          <p>Regular check-ups, professional cleaning, fillings, and preventive care to maintain optimal oral health year-round.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card fade-up" style="transition-delay:.08s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.34 0-2.58-2.09-4.66-4.67-4.66-1.53 0-2.87.72-3.75 1.84-.88-1.12-2.22-1.84-3.75-1.84C3.25.0 1.16 2.08 1.16 4.66c0 .46.11.9.18 1.34H0v14c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <h3>Cosmetic Dentistry</h3>
+          <p>Teeth whitening, veneers, smile makeovers, and aesthetic bonding to give you a confident, radiant smile.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card fade-up" style="transition-delay:.16s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 11l-1-2-1 2H8l1.5-3L8 8h2l1 2 1-2h2l-1.5 3L14 14h-2z"/></svg>
+          </div>
+          <h3>Orthodontics</h3>
+          <p>Traditional metal braces and clear aligner therapy (Invisalign-style) to straighten teeth at any age.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card fade-up" style="transition-delay:.24s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M11 7H6a2 2 0 00-2 2v9a2 2 0 002 2h9a2 2 0 002-2v-5l-2-2v7H6V9h5V7zm8-5l-8 8-3-3-2 2 5 5 10-10-2-2z"/></svg>
+          </div>
+          <h3>Dental Implants</h3>
+          <p>Permanent, natural-looking tooth replacements using titanium implants — restore function and confidence.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card fade-up" style="transition-delay:.32s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm0-18c4.42 0 8 3.58 8 8s-3.58 8-8 8-8-3.58-8-8 3.58-8 8-8zm1 13h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3>Root Canal Therapy</h3>
+          <p>Advanced, painless endodontic treatment to save infected teeth and relieve dental pain effectively.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card fade-up" style="transition-delay:.40s">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3L1 9l4 2.18V15h.01c.01.37.04 3 .99 4 .61.64 1.5 1 2.5 1s1.89-.36 2.5-1c.8-.85.97-2.62.99-3.79V11.18l2 1.09V17c0 .55.45 1 1 1s1-.45 1-1v-5.73L21 9l-9-6z"/></svg>
+          </div>
+          <h3>Paediatric Dentistry</h3>
+          <p>Gentle, child-friendly dental care — making first dental visits fun, comfortable, and stress-free for kids.</p>
+          <a href="#appointment" class="service-link">Book Now <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US
+  ============================================================ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-item fade-up">
+          <div class="why-num">5000+</div>
+          <h4>Smiles Transformed</h4>
+          <p>Thousands of patients trust us with their smiles every year across Ahmedabad.</p>
+        </div>
+        <div class="why-item fade-up" style="transition-delay:.1s">
+          <div class="why-num">10+</div>
+          <h4>Years of Practice</h4>
+          <p>A decade of delivering high-quality, compassionate dental care.</p>
+        </div>
+        <div class="why-item fade-up" style="transition-delay:.2s">
+          <div class="why-num">4.9★</div>
+          <h4>Google Rating</h4>
+          <p>Consistently rated among the top dental clinics in Ahmedabad.</p>
+        </div>
+        <div class="why-item fade-up" style="transition-delay:.3s">
+          <div class="why-num">100%</div>
+          <h4>Sterilised Equipment</h4>
+          <p>International sterilisation protocols for a safe clinical environment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testimonials-header fade-up">
+        <span class="section-tag">Patient Stories</span>
+        <h2 class="section-title">What Our Patients Say</h2>
+        <p class="section-sub" style="margin:0 auto;">Real experiences from real patients who trust Smile Miles with their smiles.</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testi-card fade-up">
+          <div class="testi-quote">"</div>
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="testi-text">The best dental experience I've had. Dr. was incredibly gentle and explained every step. My teeth whitening results are phenomenal — I can't stop smiling!</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#1565c0,#00acc1)">P</div>
+            <div>
+              <div class="testi-name">Priya Sharma</div>
+              <div class="testi-role">Ahmedabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card fade-up" style="transition-delay:.1s">
+          <div class="testi-quote">"</div>
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="testi-text">Had my root canal done here — completely painless! The staff was friendly and the clinic is spotlessly clean. Highly recommend Smile Miles to everyone.</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#e65100,#ffb300)">R</div>
+            <div>
+              <div class="testi-name">Rahul Patel</div>
+              <div class="testi-role">Ahmedabad</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card fade-up" style="transition-delay:.2s">
+          <div class="testi-quote">"</div>
+          <div class="stars">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="testi-text">Took my 6-year-old for her first check-up. The dentist was so patient and made her feel at ease with toys and kind words. Will definitely return!</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#00695c,#00acc1)">A</div>
+            <div>
+              <div class="testi-name">Anjali Mehta</div>
+              <div class="testi-role">Ahmedabad</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APPOINTMENT BOOKING
+  ============================================================ -->
+  <section id="appointment">
+    <div class="container">
+      <div class="appt-grid">
+
+        <!-- Info side -->
+        <div class="appt-info fade-up">
+          <span class="section-tag">Book Now</span>
+          <h2 class="section-title">Schedule Your Visit Today</h2>
+          <p class="section-sub">Booking is quick and easy — fill out the form and our team will confirm your appointment within a few hours.</p>
+
+          <div class="appt-features">
+            <div class="appt-feat">
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+              Flexible appointment slots including evenings
+            </div>
+            <div class="appt-feat">
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+              Confirmation SMS &amp; reminder one day before
+            </div>
+            <div class="appt-feat">
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+              Free initial consultation for new patients
+            </div>
+            <div class="appt-feat">
+              <span class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></span>
+              Weekend slots available on request
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="appt-form-wrap fade-up" style="transition-delay:.15s">
+          <div class="form-title">Book an Appointment</div>
+          <p class="form-sub">Fill in your details and we'll get back to you shortly.</p>
+
+          <form id="appointmentForm" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">Full Name *</label>
+                <input type="text" id="fname" name="fname" placeholder="e.g. Arjun Patel" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="service">Service Required *</label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Select a service</option>
+                  <option>General Check-up &amp; Cleaning</option>
+                  <option>Teeth Whitening</option>
+                  <option>Orthodontics / Braces</option>
+                  <option>Dental Implants</option>
+                  <option>Root Canal Therapy</option>
+                  <option>Paediatric Dentistry</option>
+                  <option>Cosmetic Dentistry</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="appt-date">Preferred Date *</label>
+                <input type="date" id="appt-date" name="appt-date" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="appt-time">Preferred Time *</label>
+              <select id="appt-time" name="appt-time" required>
+                <option value="" disabled selected>Select a time slot</option>
+                <option>09:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 12:00 PM</option>
+                <option>12:00 PM – 01:00 PM</option>
+                <option>02:00 PM – 03:00 PM</option>
+                <option>03:00 PM – 04:00 PM</option>
+                <option>04:00 PM – 05:00 PM</option>
+                <option>05:00 PM – 06:00 PM</option>
+                <option>06:00 PM – 07:00 PM</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Additional Message</label>
+              <textarea id="message" name="message" rows="3" placeholder="Any specific concerns or questions..."></textarea>
+            </div>
+
+            <button type="submit" class="form-submit">
+              <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V9h14v11zM7 11h5v5H7z"/></svg>
+              Confirm Appointment
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-header fade-up">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Find Us &amp; Contact Us</h2>
+        <p class="section-sub" style="margin:0 auto;">We're conveniently located in Ahmedabad. Walk in or call ahead to plan your visit.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact Cards -->
+        <div class="contact-cards fade-up">
+
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <!-- Phone icon -->
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C9.61 21 3 14.39 3 6c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.35.02.74-.24 1.02l-2.21 2.2z"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <h4>Phone</h4>
+              <p><a href="tel:+919879140624">+91 98791 40624</a></p>
+              <p style="margin-top:4px;font-size:.82rem;">Call or WhatsApp for quick response</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <!-- Location icon -->
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <h4>Clinic Address</h4>
+              <p>First Floor, Dascroi Chamber,<br/>Besides Jalaram Mandir, Swami Vivekananda Rd,<br/>Old City, Pankore Naka, Khadia,<br/>Ahmedabad, Gujarat 380001</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <!-- Clock icon -->
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
+              <p>Sunday: 10:00 AM – 2:00 PM</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">
+              <!-- Email icon -->
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="contact-card-body">
+              <h4>Email</h4>
+              <p><a href="mailto:info@smilemilesdentalclinic.com">info@smilemilesdentalclinic.com</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Map -->
+        <div class="map-wrap fade-up" style="transition-delay:.15s">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.0966!2d72.5823821!3d23.0212419!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e844c7b5485df%3A0xc69c2043b239602b!2sSmile%20Miles%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1709500000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Smile Miles Dental Clinic Location">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand fade-up">
+          <div class="logo-text">Smile Miles Dental Clinic</div>
+          <p>Providing exceptional dental care in Ahmedabad since 2014. Your smile is our passion and our promise.</p>
+          <div class="footer-social">
+            <!-- Facebook -->
+            <div class="social-btn" title="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </div>
+            <!-- Instagram -->
+            <div class="social-btn" title="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="#0b2545"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#0b2545" stroke-width="2"/></svg>
+            </div>
+            <!-- WhatsApp -->
+            <div class="social-btn" title="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col fade-up" style="transition-delay:.1s">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Patient Reviews</a></li>
+            <li><a href="#appointment">Book Appointment</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col fade-up" style="transition-delay:.2s">
+          <h5>Our Services</h5>
+          <ul>
+            <li><a href="#services">General Dentistry</a></li>
+            <li><a href="#services">Cosmetic Dentistry</a></li>
+            <li><a href="#services">Orthodontics</a></li>
+            <li><a href="#services">Dental Implants</a></li>
+            <li><a href="#services">Root Canal</a></li>
+            <li><a href="#services">Paediatric Dental</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-col fade-up" style="transition-delay:.3s">
+          <h5>Contact Info</h5>
+          <ul>
+            <li><a href="tel:+919879140624">📞 +91 98791 40624</a></li>
+            <li><a href="mailto:info@smilemilesdentalclinic.com">✉️ info@smilemiles.com</a></li>
+            <li><a href="#contact">📍 Ahmedabad, Gujarat</a></li>
+            <li><a href="#contact">🕐 Mon–Sat: 9 AM – 7 PM</a></li>
+            <li><a href="#contact">🕐 Sun: 10 AM – 2 PM</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <p>&copy; 2024 Smile Miles Dental Clinic. All rights reserved.</p>
+        <p>Made with <span>♥</span> in Ahmedabad</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       TOAST
+  ============================================================ -->
+  <div id="toast">✅ Appointment booked! We'll confirm shortly.</div>
+
+  <!-- ============================================================
+       BACK TO TOP
+  ============================================================ -->
+  <button id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Sticky Navbar ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+    });
+
+    /* ---- Hamburger / Mobile Menu ---- */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileMenu  = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+    /* ---- Intersection Observer for fade-up animations ---- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* ---- Set minimum date for appointment picker ---- */
+    const dateInput = document.getElementById('appt-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    /* ---- Appointment Form Submission ---- */
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fname   = document.getElementById('fname').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const date    = document.getElementById('appt-date').value;
+      const time    = document.getElementById('appt-time').value;
+
+      /* Basic validation */
+      if (!fname || !phone || !service || !date || !time) {
+        highlightEmpty();
+        return;
+      }
+
+      /* Show success toast */
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 4000);
+
+      /* Reset form */
+      this.reset();
+    });
+
+    /* Highlight empty required fields */
+    function highlightEmpty() {
+      ['fname','phone','service','appt-date','appt-time'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#e53935';
+          el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+        }
+      });
+    }
+
+    /* ---- Smooth active nav link highlight on scroll ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.style.fontWeight = a.getAttribute('href') === '#' + current ? '700' : '500';
+      });
+    });
+
+    /* ---- Counter animation for Why section numbers ---- */
+    const whySection = document.querySelector('#why');
+    let counted = false;
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !counted) {
+        counted = true;
+        animateCounters();
+      }
+    }, { threshold: 0.4 });
+
+    counterObserver.observe(whySection);
+
+    function animateCounters() {
+      document.querySelectorAll('.why-num').forEach(el => {
+        const raw = el.textContent;
+        const num = parseFloat(raw.replace(/[^0-9.]/g, ''));
+        const suffix = raw.replace(/[0-9.]/g, '');
+        let start = 0;
+        const dur = 1600;
+        const step = 16;
+        const inc = num / (dur / step);
+
+        const timer = setInterval(() => {
+          start = Math.min(start + inc, num);
+          el.textContent = (Number.isInteger(num) ? Math.round(start) : start.toFixed(1)) + suffix;
+          if (start >= num) clearInterval(timer);
+        }, step);
+      });
+    }
+  </script>
+
+</body>
+</html>
